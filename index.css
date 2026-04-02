@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Updated brand colors with more pop */
+  --color-brand-50: #f0faff;
+  --color-brand-100: #d0f0ff;
+  --color-brand-200: #a0e6ff;
+  --color-brand-300: #70d6ff;
+  --color-brand-400: #40caff;
+  --color-brand-500: #0bb8ff;
+  --color-brand-600: #0096d6;
+  --color-brand-700: #0073a8;
+  --color-brand-800: #00517a;
+  --color-brand-900: #00304d;
+  --color-brand-950: #001622;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-50 text-zinc-900 font-sans selection:bg-brand-300 selection:text-white antialiased;
+  }
+
+  .dark body {
+    @apply bg-[#0a0a0a] text-zinc-100 selection:bg-brand-600 selection:text-zinc-50;
+  }
+}
+
+/* Glass effects with subtle neon highlights */
+.glass {
+  @apply bg-white/50 backdrop-blur-3xl border border-white/20 dark:bg-black/40 dark:border-white/10;
+}
+
+.glass-card {
+  @apply bg-white/30 backdrop-blur-3xl border border-white/20 shadow-[0_12px_40px_0_rgba(14,165,233,0.1)] dark:bg-white/5 dark:border-white/10;
+}
+
+/* Sidebar styling with smoother hover */
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-300 text-zinc-500 hover:bg-brand-100 hover:text-brand-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white;
+}
+
+.sidebar-item.active {
+  @apply bg-brand-200 shadow-lg text-zinc-900 dark:bg-brand-700 dark:text-white font-semibold ring-1 ring-black/10 dark:ring-white/20;
+}
+
+/* Primary buttons with a cleaner neon glow */
+.btn-primary {
+  @apply px-8 py-4 bg-brand-500 dark:bg-brand-400 text-white dark:text-zinc-900 rounded-2xl font-bold hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_10px_30px_rgba(11,184,255,0.3)] dark:shadow-[0_10px_30px_rgba(168,85,247,0.3)] hover:shadow-[0_12px_40px_rgba(11,184,255,0.5)] dark:hover:shadow-[0_12px_40px_rgba(168,85,247,0.5)];
+}
+
+/* Input fields with subtle glow */
+.input-field {
+  @apply w-full px-5 py-4 rounded-2xl border border-zinc-200 dark:border-white/20 bg-white/60 dark:bg-black/20 focus:ring-2 focus:ring-brand-400 dark:focus:ring-brand-300 outline-none transition-all placeholder:text-zinc-400 backdrop-blur-sm;
+}
+
+/* Floating animation */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Atmospheric gradient with neon vibes */
+.atmosphere-gradient {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(11,184,255,0.25) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(168,85,247,0.2) 0%, transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(236,72,153,0.15) 0%, transparent 50%);
+}
+
+.dark .atmosphere-gradient {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(11,184,255,0.2) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(168,85,247,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(236,72,153,0.08) 0%, transparent 50%);
+}
+
+.mesh-gradient {
+  background-color: #0a0a0a;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(11,184,255,0.15) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, rgba(168,85,247,0.1) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, rgba(236,72,153,0.1) 0, transparent 50%), 
+    radial-gradient(at 0% 100%, rgba(11,184,255,0.1) 0, transparent 50%), 
+    radial-gradient(at 100% 100%, rgba(168,85,247,0.15) 0, transparent 50%);
+}
